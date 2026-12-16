@@ -1,21 +1,22 @@
-name: douyin-cloud-streak
+名称:抖音云痕
 on:
   workflow_dispatch:
   schedule:
-    - cron: '22 12 * * *'
+    - cron: '46 12 * * *'
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
+      - name: 设置 Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install requirements
+      - name: 安装要求
         run: |
-          pip install -r requirements.txt
-      - name: Run script
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com --disable-pip-version-check
+      - name: 运行脚本
         env:
           COOKIE: ${{ secrets.COOKIE }}
           TARGET_UID: ${{ secrets.TARGET_UID }}
