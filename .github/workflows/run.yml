@@ -1,0 +1,23 @@
+name: douyin-cloud-streak
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 12 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install requirements
+        run: |
+          pip install -r requirements.txt
+      - name: Run script
+        env:
+          COOKIE: ${{ secrets.COOKIE }}
+          TARGET_UID: ${{ secrets.TARGET_UID }}
+          SEND_MSG: ${{ secrets.SEND_MSG }}
+        run: python app.py
